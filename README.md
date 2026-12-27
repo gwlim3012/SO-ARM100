@@ -47,6 +47,8 @@
 | Python | 3.12 |
 | LeRobot | 0.6.1 |
 
+> If you have the choice, we recommend native Linux over WSL. On WSL we had to reattach the USB devices again and again.
+
 ### Install
 
 ```bash
@@ -137,10 +139,6 @@ lerobot-teleoperate \
 ### Arms not visible in WSL
 - Check `usbipd list` on Windows and attach the device again. The bus ID can differ depending on the USB port.
 
-### No permission on `/dev/ttyACM*`
-- Run `sudo chmod 666 /dev/ttyACM0 /dev/ttyACM1` again after reconnecting
-- Or add your user to the `dialout` group: `sudo usermod -a -G dialout $USER`
-
 ### Leader and follower ports get swapped
 - `ttyACM0` and `ttyACM1` are not tied to a specific arm. Check with `lerobot-find-port` before running.
 - udev rules can give each arm a fixed name. Find each serial with `udevadm info -a -n /dev/ttyACM0 | grep '{serial}' -m 1`, then add to `/etc/udev/rules.d/99-serial.rules`:
@@ -152,9 +150,6 @@ lerobot-teleoperate \
   sudo udevadm control --reload-rules
   sudo udevadm trigger
   ```
-
-### Calibration not picked up
-- Calibration files are saved per ID, so use the same `--robot.id` and `--teleop.id` for calibration and teleoperation.
 
 ---
 
